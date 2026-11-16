@@ -1,4 +1,4 @@
-# reels-pane
+# reels-for-claude
 
 Opens Instagram Reels while Claude Code works on your prompt and closes them as soon as Claude is done or needs you.
 
@@ -16,7 +16,7 @@ Opens Instagram Reels while Claude Code works on your prompt and closes them as 
 At the prompt of a terminal Claude Code session:
 
 ```
-/plugin install reels-pane --marketplace lennbuu/reels-pane
+/plugin install reels-for-claude --marketplace lennbuu/reels-for-claude
 ```
 
 Answer `y` to add the marketplace, then pick the user scope.
@@ -24,10 +24,10 @@ Answer `y` to add the marketplace, then pick the user scope.
 From a shell:
 
 ```bash
-claude plugin install reels-pane --marketplace lennbuu/reels-pane
+claude plugin install reels-for-claude --marketplace lennbuu/reels-for-claude
 ```
 
-In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `lennbuu/reels-pane`, then Add plugin.
+In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `lennbuu/reels-for-claude`, then Add plugin.
 
 ### Allow the browser tools (Default / Accept Edits mode)
 

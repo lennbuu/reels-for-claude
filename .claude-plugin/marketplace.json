@@ -1,8 +1,8 @@
 {
-  "name": "reels-pane",
+  "name": "reels-for-claude",
   "owner": { "name": "lennbuu" },
   "description": "Instagram Reels beside Claude Code while it works.",
   "plugins": [
-    { "name": "reels-pane", "source": "./", "description": "Opens Instagram Reels while Claude works and closes them when it is done or needs you." }
+    { "name": "reels-for-claude", "source": "./", "description": "Opens Instagram Reels while Claude works and closes them when it is done or needs you." }
   ]
 }
