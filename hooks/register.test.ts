@@ -4,15 +4,15 @@ const CONTEXT = '{"browserOpen":true,"tabs":[{"tabId":"seed","origin":"https://i
 
 function engine(on: any, opts: { deny?: boolean } = {}) {
   const calls: string[] = []
-  let file: string | undefined
+  const files: Record<string, string> = {}
   on('command.register', () => ({ value: { command: 'reels' } }))
   on('session.start', (_: any, e: any) => ({ cwd: e.cwd }))
-  on('fs.read', () => {
-    if (file === undefined) throw new Error('missing')
-    return { value: file }
+  on('fs.read', (_: any, e: any) => {
+    if (!(e.path in files)) throw new Error('missing')
+    return { value: files[e.path] }
   })
   on('fs.write', (_: any, e: any) => {
-    file = e.text ?? e.args?.[1]
+    files[e.path] = e.text
     return { value: undefined }
   })
   on('prompt.submit', (_: any, e: any) => ({ text: e.text }))
@@ -22,22 +22,25 @@ function engine(on: any, opts: { deny?: boolean } = {}) {
     if (opts.deny && e.tool.includes('preview_start')) return { deny: 'auto mode' }
     return { result: {}, text: e.tool.includes('tabs_context') ? CONTEXT : '' }
   })
-  return { calls, file: () => file }
+  const at = (name: string) => Object.entries(files).find(([k]) => k.endsWith('/' + name))?.[1]
+  return { calls, file: () => at('switch'), builtin: () => at('builtin') }
 }
 
 test('opens on prompt, closes when the turn completes', async ($, on) => {
-  const { calls } = engine(on)
+  const { calls, builtin } = engine(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.prompt.submit({ text: 'hi' })
   expect(calls).toEqual(['mcp__Claude_Browser__preview_start', 'mcp__ccd_view__show_pane'])
+  expect(builtin()).toBe('open') // so reels.sh leaves Chrome closed
   await $.turn.complete({ reason: 'end_turn' } as any)
   await new Promise(r => setTimeout(r, 0))
   expect(calls.slice(2)).toEqual(['mcp__Claude_Browser__tabs_context', 'mcp__Claude_Browser__tabs_close'])
 })
 
 test('a denied open (auto mode) leaves the browser alone', async ($, on) => {
-  const { calls } = engine(on, { deny: true })
+  const { calls, builtin } = engine(on, { deny: true })
   await $.prompt.submit({ text: 'hi' })
+  expect(builtin()).toBe('') // so reels.sh opens Chrome instead
   await $.turn.complete({ reason: 'end_turn' } as any)
   expect(calls).toEqual(['mcp__Claude_Browser__preview_start'])
 })

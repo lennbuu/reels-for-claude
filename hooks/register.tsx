@@ -63,6 +63,8 @@ export const register: Register = on => {
 
   on('prompt.submit', async ($, e, next) => {
     if (await isOn($)) isOpen = await openReels($)
+    // reels.sh (a hook beneath this one) opens Chrome only when the built-in browser did not open
+    await $.fs.write(`${$.plugin.root}/builtin`, isOpen ? 'open' : '').catch(() => {})
     return next(e)
   }).catch(($, e, next) => next(e))
 

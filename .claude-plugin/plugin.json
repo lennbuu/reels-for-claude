@@ -1,6 +1,6 @@
 {
   "name": "reels-for-claude",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Opens Instagram Reels while Claude works and closes them when it is done or needs you.",
   "license": "MIT"
 }

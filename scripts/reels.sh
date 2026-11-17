@@ -1,22 +1,23 @@
 #!/bin/bash
-# Auto-Modus: Instagram Reels in einem eigenen Chrome-Fenster am rechten Bildschirmrand.
-# (In den anderen Modi öffnet der Mod Reels im eingebauten Browser von Claude Desktop.)
-# Usage: reels.sh open | close | pause | resume   – das Hook-JSON kommt über stdin.
+# Fallback: Instagram Reels in einem eigenen Chrome-Fenster am rechten Bildschirmrand,
+# nur wenn Claude Desktop dem Mod den eingebauten Browser verweigert hat.
+# Usage: reels.sh open | close | pause | resume
 DIR="$HOME/.claude/reels"
 PROFILE="$DIR/chrome-profile"   # eigenes Chrome-Profil, damit der Instagram-Login bleibt
 PAUSED="$DIR/paused"
-SWITCH="$(cd "$(dirname "$0")/.." && pwd)/switch"   # "off" = aus (/reels aus)
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SWITCH="$ROOT/switch"     # "off" = aus (/reels off)
+BUILTIN="$ROOT/builtin"   # "open" = der Mod hat den eingebauten Browser geöffnet
 URL="https://www.instagram.com/reels/"
 W=500
 
 mkdir -p "$DIR"
-grep -Eq '"permission_mode" *: *"auto"' && IS_AUTO=1
 
 is_open() { pgrep -f "user-data-dir=$PROFILE" >/dev/null; }
 close_win() { pkill -f "user-data-dir=$PROFILE"; true; }
 
 open_win() {
-  [ -n "$IS_AUTO" ] && [ "$(cat "$SWITCH" 2>/dev/null)" != off ] && ! is_open || return
+  [ "$(cat "$BUILTIN" 2>/dev/null)" != open ] && [ "$(cat "$SWITCH" 2>/dev/null)" != off ] && ! is_open || return
   read SW SH < <(osascript -l JavaScript -e 'ObjC.import("AppKit");var f=$.NSScreen.mainScreen.frame.size;f.width+" "+f.height')
   open -g -na "Google Chrome" --args --user-data-dir="$PROFILE" --app="$URL" \
     --window-size=$W,${SH%.*} --window-position=$(( ${SW%.*} - W )),0 \
