@@ -35,6 +35,7 @@ So the plugin can open the built-in browser without asking each time, add these 
 
 ```json
 "mcp__Claude_Browser__preview_start",
+"mcp__Claude_Browser__navigate",
 "mcp__Claude_Browser__tabs_context",
 "mcp__Claude_Browser__tabs_close",
 "mcp__ccd_view__show_pane"

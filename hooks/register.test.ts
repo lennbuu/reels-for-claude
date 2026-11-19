@@ -30,11 +30,11 @@ test('opens on prompt, closes when the turn completes', async ($, on) => {
   const { calls, builtin } = engine(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.prompt.submit({ text: 'hi' })
-  expect(calls).toEqual(['mcp__Claude_Browser__preview_start', 'mcp__ccd_view__show_pane'])
+  expect(calls).toEqual(['mcp__Claude_Browser__preview_start', 'mcp__ccd_view__show_pane', 'mcp__Claude_Browser__navigate'])
   expect(builtin()).toBe('open') // so reels.sh leaves Chrome closed
   await $.turn.complete({ reason: 'end_turn' } as any)
   await new Promise(r => setTimeout(r, 0))
-  expect(calls.slice(2)).toEqual(['mcp__Claude_Browser__tabs_context', 'mcp__Claude_Browser__tabs_close'])
+  expect(calls.slice(3)).toEqual(['mcp__Claude_Browser__tabs_context', 'mcp__Claude_Browser__tabs_close'])
 })
 
 test('a denied open (auto mode) leaves the browser alone', async ($, on) => {
@@ -55,5 +55,5 @@ test('/reels off stops it, /reels on brings it back', async ($, on) => {
   await $.command.run({ command: 'reels', args: 'an' } as any)
   expect(file()).toBe('on')
   await $.prompt.submit({ text: 'hi' })
-  expect(calls.length).toBe(2)
+  expect(calls.length).toBe(3)
 })

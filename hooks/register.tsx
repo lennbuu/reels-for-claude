@@ -24,6 +24,8 @@ async function openReels($: any): Promise<boolean> {
     const r = await $.tool.call({ tool: 'mcp__Claude_Browser__preview_start', url: URL })
     if (r.deny !== undefined || r.isError) return false
     await $.tool.call({ tool: 'mcp__ccd_view__show_pane', pane: 'preview' })
+    // Reload once the pane is visible: a page loaded while hidden is throttled and the feed stalls
+    await $.tool.call({ tool: 'mcp__Claude_Browser__navigate', url: `${URL}?r=${Date.now()}` }).catch(() => {})
     return true
   } catch {
     return false
