@@ -2,6 +2,9 @@
 # Fallback: Instagram Reels in einem eigenen Chrome-Fenster am rechten Bildschirmrand,
 # nur wenn Claude Desktop dem Mod den eingebauten Browser verweigert hat.
 # Usage: reels.sh open | close | pause | resume
+case "$(uname -s)" in   # Windows (Git Bash): reels.ps1 does the same with Windows tools
+  MINGW*|MSYS*|CYGWIN*) exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$(dirname "$0")/reels.ps1")" "$1" ;;
+esac
 DIR="$HOME/.claude/reels"
 PROFILE="$DIR/chrome-profile"   # eigenes Chrome-Profil, damit der Instagram-Login bleibt
 PAUSED="$DIR/paused"

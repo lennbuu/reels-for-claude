@@ -8,7 +8,8 @@ Opens Instagram Reels while Claude Code works on your prompt and closes them as 
 
 ## Requirements
 
-- macOS with Google Chrome (for the fallback window)
+- macOS, or Windows with Git for Windows (which Claude Code on Windows needs anyway)
+- Google Chrome (for the fallback window)
 - Claude Code in the Claude desktop app (for the built-in browser pane)
 
 ## Install
@@ -49,13 +50,14 @@ So the plugin can open the built-in browser without asking each time, add these 
 | `/reels on` (or `/reels an`) | Reels open again from the next prompt |
 | `/reels` | Shows whether Reels are on or off |
 
-The first time the Chrome window opens, log in to Instagram once. It uses its own Chrome profile (`~/.claude/reels/chrome-profile`), so your normal Chrome is untouched and the login is kept.
+The first time the Chrome window opens, log in to Instagram once. It uses its own Chrome profile (`~/.claude/reels/chrome-profile`, on Windows `%USERPROFILE%\.claude\reels\chrome-profile`), so your normal Chrome is untouched and the login is kept.
 
-To change the window width, edit `W=500` in `scripts/reels.sh`.
+To change the window width, edit `W=500` in `scripts/reels.sh` (macOS) or `$W = 500` in `scripts/reels.ps1` (Windows).
 
 ## Known limits
 
-- macOS only; the fallback window needs Google Chrome.
+- Windows support is new and not yet tested on a real Windows machine; feedback welcome.
+- The fallback window needs Google Chrome.
 - The Chrome window is shared: with several sessions using it, the first one to finish closes it.
 - `/reels off` while the Chrome window is open takes effect once the current answer ends.
 
